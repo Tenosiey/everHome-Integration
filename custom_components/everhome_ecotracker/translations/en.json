@@ -13,12 +13,14 @@
       },
       "options": {
         "title": "Update interval",
-        "description": "Choose how often Home Assistant reads new values from the EcoTracker. You can change this later under the integration's options.",
+        "description": "Choose how often Home Assistant reads new values from the EcoTracker. You can change these later under the integration's options.",
         "data": {
-          "scan_interval": "Update interval (seconds)"
+          "scan_interval": "Update interval (seconds)",
+          "target_age": "Target reading age (ms)"
         },
         "data_description": {
-          "scan_interval": "Lower values give more real-time readings but poll the device more often."
+          "scan_interval": "Lower values give more real-time readings but poll the device more often.",
+          "target_age": "The integration nudges the timing of each poll to read values that are about this many milliseconds old. 100 ms is a good default. It self-corrects during use and is ignored on devices that don't report a value age."
         }
       }
     },
@@ -35,10 +37,12 @@
       "init": {
         "title": "EcoTracker options",
         "data": {
-          "scan_interval": "Update interval (seconds)"
+          "scan_interval": "Update interval (seconds)",
+          "target_age": "Target reading age (ms)"
         },
         "data_description": {
-          "scan_interval": "How often Home Assistant reads new values from the device."
+          "scan_interval": "How often Home Assistant reads new values from the device.",
+          "target_age": "The integration nudges the timing of each poll to read values that are about this many milliseconds old. 100 ms is a good default. It self-corrects during use and is ignored on devices that don't report a value age."
         }
       }
     }
@@ -53,7 +57,8 @@
       "energy_counter_in": { "name": "Energy import" },
       "energy_counter_in_t1": { "name": "Energy import (tariff 1)" },
       "energy_counter_in_t2": { "name": "Energy import (tariff 2)" },
-      "energy_counter_out": { "name": "Energy export" }
+      "energy_counter_out": { "name": "Energy export" },
+      "age_power": { "name": "Reading age" }
     }
   }
 }
