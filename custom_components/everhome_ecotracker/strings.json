@@ -53,7 +53,8 @@
       "energy_counter_in": { "name": "Energy import" },
       "energy_counter_in_t1": { "name": "Energy import (tariff 1)" },
       "energy_counter_in_t2": { "name": "Energy import (tariff 2)" },
-      "energy_counter_out": { "name": "Energy export" }
+      "energy_counter_out": { "name": "Energy export" },
+      "age_power": { "name": "Reading age" }
     }
   }
 }

@@ -30,9 +30,12 @@ connection required.
 | Energy import (tariff 1) | `energyCounterInT1` | Wh | High tariff, only if reported |
 | Energy import (tariff 2) | `energyCounterInT2` | Wh | Low tariff, only if reported |
 | Energy export | `energyCounterOut` | Wh | Total energy fed into the grid |
+| Reading age | `agePower` | ms | Diagnostic, disabled by default — age of the last reading |
 
 > Optional sensors (per-phase power and the tariff counters) are created only
-> when the device actually reports those values.
+> when the device actually reports those values. The *Reading age* sensor is a
+> diagnostic entity (disabled by default) and only appears when the device
+> reports the undocumented `agePower` field.
 
 ## Prerequisites
 
@@ -113,7 +116,8 @@ GET http://<EcoTrackerIP>/v1/json
   "energyCounterIn": 145000,
   "energyCounterInT1": 100000,
   "energyCounterInT2": 45000,
-  "energyCounterOut": 4500
+  "energyCounterOut": 4500,
+  "agePower": 100
 }
 ```
 
@@ -126,6 +130,7 @@ GET http://<EcoTrackerIP>/v1/json
 | `energyCounterInT1` | High-tariff import reading (not always present) |
 | `energyCounterInT2` | Low-tariff import reading (not always present) |
 | `energyCounterOut` | Grid export (feed-in) meter reading in Wh |
+| `agePower` | Age in ms of the returned values (undocumented, not on every firmware) |
 
 ## Troubleshooting
 

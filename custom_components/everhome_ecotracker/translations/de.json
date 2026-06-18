@@ -53,7 +53,8 @@
       "energy_counter_in": { "name": "Energiebezug" },
       "energy_counter_in_t1": { "name": "Energiebezug (Hochtarif)" },
       "energy_counter_in_t2": { "name": "Energiebezug (Niedertarif)" },
-      "energy_counter_out": { "name": "Energieeinspeisung" }
+      "energy_counter_out": { "name": "Energieeinspeisung" },
+      "age_power": { "name": "Werte-Alter" }
     }
   }
 }
