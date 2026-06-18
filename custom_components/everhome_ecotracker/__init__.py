@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import EcoTrackerApiClient
-from .const import CONF_TARGET_AGE, DEFAULT_SCAN_INTERVAL, DEFAULT_TARGET_AGE
+from .const import DEFAULT_SCAN_INTERVAL
 from .coordinator import EcoTrackerDataUpdateCoordinator
 
 # Typed config entry: ``entry.runtime_data`` holds our coordinator instance.
@@ -27,9 +27,8 @@ async def async_setup_entry(
     client = EcoTrackerApiClient(entry.data[CONF_HOST], session)
 
     scan_interval = entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
-    target_age = entry.options.get(CONF_TARGET_AGE, DEFAULT_TARGET_AGE)
     coordinator = EcoTrackerDataUpdateCoordinator(
-        hass, client, timedelta(seconds=scan_interval), target_age
+        hass, client, timedelta(seconds=scan_interval)
     )
 
     # Perform the first refresh before forwarding to platforms so that the

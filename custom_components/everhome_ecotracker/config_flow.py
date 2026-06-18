@@ -24,15 +24,11 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .api import EcoTrackerApiClient, EcoTrackerConnectionError
 from .const import (
-    CONF_TARGET_AGE,
     DEFAULT_NAME,
     DEFAULT_SCAN_INTERVAL,
-    DEFAULT_TARGET_AGE,
     DOMAIN,
     MAX_SCAN_INTERVAL,
-    MAX_TARGET_AGE,
     MIN_SCAN_INTERVAL,
-    MIN_TARGET_AGE,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -88,10 +84,7 @@ class EcoTrackerConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_create_entry(
                 title=DEFAULT_NAME,
                 data={CONF_HOST: self._host},
-                options={
-                    CONF_SCAN_INTERVAL: user_input[CONF_SCAN_INTERVAL],
-                    CONF_TARGET_AGE: user_input[CONF_TARGET_AGE],
-                },
+                options={CONF_SCAN_INTERVAL: user_input[CONF_SCAN_INTERVAL]},
             )
 
         return self.async_show_form(
@@ -103,13 +96,7 @@ class EcoTrackerConfigFlow(ConfigFlow, domain=DOMAIN):
                     ): vol.All(
                         vol.Coerce(int),
                         vol.Range(min=MIN_SCAN_INTERVAL, max=MAX_SCAN_INTERVAL),
-                    ),
-                    vol.Required(
-                        CONF_TARGET_AGE, default=DEFAULT_TARGET_AGE
-                    ): vol.All(
-                        vol.Coerce(int),
-                        vol.Range(min=MIN_TARGET_AGE, max=MAX_TARGET_AGE),
-                    ),
+                    )
                 }
             ),
         )
@@ -133,11 +120,8 @@ class EcoTrackerOptionsFlow(OptionsFlow):
         if user_input is not None:
             return self.async_create_entry(title="", data=user_input)
 
-        current_interval = self.config_entry.options.get(
+        current = self.config_entry.options.get(
             CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL
-        )
-        current_target_age = self.config_entry.options.get(
-            CONF_TARGET_AGE, DEFAULT_TARGET_AGE
         )
 
         return self.async_show_form(
@@ -145,17 +129,11 @@ class EcoTrackerOptionsFlow(OptionsFlow):
             data_schema=vol.Schema(
                 {
                     vol.Required(
-                        CONF_SCAN_INTERVAL, default=current_interval
+                        CONF_SCAN_INTERVAL, default=current
                     ): vol.All(
                         vol.Coerce(int),
                         vol.Range(min=MIN_SCAN_INTERVAL, max=MAX_SCAN_INTERVAL),
-                    ),
-                    vol.Required(
-                        CONF_TARGET_AGE, default=current_target_age
-                    ): vol.All(
-                        vol.Coerce(int),
-                        vol.Range(min=MIN_TARGET_AGE, max=MAX_TARGET_AGE),
-                    ),
+                    )
                 }
             ),
         )

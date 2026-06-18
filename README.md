@@ -18,8 +18,6 @@ connection required.
 - 🧭 Guided onboarding — just enter the device IP, the rest is automatic.
 - 🌍 English and German translations.
 - ⚙️ Configurable update interval.
-- 🎯 Self-correcting reading freshness — aims for values that are only ~100 ms
-  old and adapts automatically while running.
 
 ## Provided sensors
 
@@ -78,9 +76,7 @@ After installation, add the integration:
 1. Go to **Settings → Devices & Services → Add Integration**.
 2. Search for **everHome EcoTracker**.
 3. Enter the **IP address** of your EcoTracker (for example `192.168.1.50`).
-4. Choose the **update interval** and the **target reading age** (default
-   100 ms — see below).
-5. The integration verifies that the device is reachable and then creates one
+4. The integration verifies that the device is reachable and then creates one
    device with all available sensors.
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=everhome_ecotracker)
@@ -91,32 +87,7 @@ server* option is enabled in the everHome app.
 ### Changing the update interval
 
 Go to **Settings → Devices & Services → everHome EcoTracker → Configure** to
-change how often the device is polled (default: every 1 second) and the target
-reading age.
-
-### Self-correcting reading freshness (target reading age)
-
-The device reports an undocumented `agePower` field: the age, in milliseconds,
-of the values it just returned. The integration uses it to keep readings fresh.
-
-Rather than polling at a blindly fixed cadence, a small feedback loop nudges
-*when* each poll fires (its phase within the interval) so that the values you
-read are about **target reading age** milliseconds old — 100 ms by default,
-configurable during onboarding and later under **Configure**.
-
-The loop is intentionally conservative and safe:
-
-- It self-corrects continuously while running, locking onto the device's own
-  refresh rhythm.
-- Every adjustment is clamped, so it can never spiral or hammer the device, and
-  the average polling cadence stays at your configured update interval.
-- If the device refreshes more slowly than it can compensate for, it simply
-  settles at its limits and keeps polling normally — it never waits forever.
-- On firmware that does not report `agePower`, or for an out-of-range value, the
-  correction is skipped and the integration falls back to plain fixed-interval
-  polling. A missing or odd value never causes an error.
-
-To watch it work, enable the diagnostic **Reading age** sensor on the device.
+change how often the device is polled (default: every 1 second).
 
 ## Energy Dashboard
 

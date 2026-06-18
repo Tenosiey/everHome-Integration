@@ -15,12 +15,10 @@
         "title": "Aktualisierungsintervall",
         "description": "Lege fest, wie oft Home Assistant neue Werte vom EcoTracker abruft. Du kannst dies später in den Optionen der Integration ändern.",
         "data": {
-          "scan_interval": "Aktualisierungsintervall (Sekunden)",
-          "target_age": "Ziel-Alter der Messwerte (ms)"
+          "scan_interval": "Aktualisierungsintervall (Sekunden)"
         },
         "data_description": {
-          "scan_interval": "Niedrigere Werte liefern Werte in Echtzeit, fragen das Gerät aber häufiger ab.",
-          "target_age": "Die Integration passt den Zeitpunkt jeder Abfrage so an, dass die gelesenen Werte etwa so viele Millisekunden alt sind. 100 ms ist ein guter Standardwert. Sie korrigiert sich während des Betriebs selbst und wird bei Geräten ignoriert, die kein Werte-Alter melden."
+          "scan_interval": "Niedrigere Werte liefern Werte in Echtzeit, fragen das Gerät aber häufiger ab."
         }
       }
     },
@@ -37,12 +35,10 @@
       "init": {
         "title": "EcoTracker Optionen",
         "data": {
-          "scan_interval": "Aktualisierungsintervall (Sekunden)",
-          "target_age": "Ziel-Alter der Messwerte (ms)"
+          "scan_interval": "Aktualisierungsintervall (Sekunden)"
         },
         "data_description": {
-          "scan_interval": "Wie oft Home Assistant neue Werte vom Gerät abruft.",
-          "target_age": "Die Integration passt den Zeitpunkt jeder Abfrage so an, dass die gelesenen Werte etwa so viele Millisekunden alt sind. 100 ms ist ein guter Standardwert. Sie korrigiert sich während des Betriebs selbst und wird bei Geräten ignoriert, die kein Werte-Alter melden."
+          "scan_interval": "Wie oft Home Assistant neue Werte vom Gerät abruft."
         }
       }
     }
