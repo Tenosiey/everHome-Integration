@@ -1,0 +1,44 @@
+name: Validate release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest-version:
+    name: Manifest version matches tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # HACS serves the release tag, but Home Assistant reports the version from
+      # manifest.json. If the two drift apart, HACS keeps offering an "update"
+      # that never appears to apply. Catch that at publish time.
+      - name: Compare manifest.json version with the release tag
+        env:
+          TAG: ${{ github.event.release.tag_name || github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          manifest="$(find custom_components -mindepth 2 -maxdepth 2 -name manifest.json)"
+          if [ "$(printf '%s\n' "$manifest" | grep -c .)" -ne 1 ]; then
+            echo "::error::expected exactly one custom_components/*/manifest.json, found: ${manifest:-none}"
+            exit 1
+          fi
+
+          version="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['version'])" "$manifest")"
+
+          # Accept either "1.1.0-rc1" or the plain "1.1.0" base for pre-release tags.
+          full="${TAG#v}"
+          base="${full%%-*}"
+
+          if [ "$version" != "$full" ] && [ "$version" != "$base" ]; then
+            echo "::error file=$manifest::version is '$version' but the release tag is '$TAG' (expected '$full' or '$base')"
+            exit 1
+          fi
+
+          echo "$manifest version '$version' matches tag '$TAG'"
