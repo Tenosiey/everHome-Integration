@@ -42,3 +42,25 @@ jobs:
           fi
 
           echo "$manifest version '$version' matches tag '$TAG'"
+
+  # HACS installs from this asset (hacs.json: zip_release) and shows its
+  # download_count in the store. The zip holds the integration's files at its
+  # root, not the everhome_ecotracker/ folder itself.
+  zip-asset:
+    name: Attach integration zip
+    needs: manifest-version
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and upload everhome_ecotracker.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          (cd custom_components/everhome_ecotracker && zip -r "$GITHUB_WORKSPACE/everhome_ecotracker.zip" .)
+          gh release upload "$TAG" everhome_ecotracker.zip --clobber
