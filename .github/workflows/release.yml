@@ -13,7 +13,7 @@ jobs:
     name: Manifest version matches tag
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # HACS serves the release tag, but Home Assistant reports the version from
       # manifest.json. If the two drift apart, HACS keeps offering an "update"
@@ -54,7 +54,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build and upload everhome_ecotracker.zip
         env:
